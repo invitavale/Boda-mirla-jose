@@ -16,7 +16,8 @@
                 cuentas: [
                     ['Banco de Reservas', '9604542879'],
                     ['Banco Popular', '763327723']
-                ]
+                ],
+                cedula: '223-0097722-4'
             }
         ]
     };
