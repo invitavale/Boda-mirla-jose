@@ -817,7 +817,9 @@
         </script>
         <script src="JAVAB.js?v=32" defer></script>
         <script src="regalo-modal.js?v=9" defer></script>
-        <script src="https://invitavale.com/Administraci-n/assets/invitavale-rsvp.js" defer></script>
+        <!-- Confirmación: script compartido de Invitavale. Si no carga (por ejemplo en la vista previa de Claude), usa la copia de respaldo. -->
+        <script src="https://invitavale.com/Administraci-n/assets/invitavale-rsvp.js" defer
+                onerror="var s=document.createElement('script');s.src='invitavale-rsvp-respaldo.js?v=1';document.body.appendChild(s);"></script>
         <script src="iv-boda.js?v=1" defer></script>
 </body>
 </html>
