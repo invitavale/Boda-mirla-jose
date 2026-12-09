@@ -471,9 +471,55 @@
         .hero-names .hn-phrase { color: #FFFFFF !important; }
         .hero-names .hn-honor { font-size: clamp(0.85rem, 3vw, 1rem) !important; }
         .hero-names, .hero-verso { text-shadow: 0 2px 10px rgba(10,15,25,.85), 0 0 3px rgba(10,15,25,.6) !important; }
+
+        /* ===== Confirmación (Invitavale) con los colores de la invitación ===== */
+        #iv-rsvp {
+            --iv-acento: #4E6C9F; --iv-texto: #303C4F; --iv-suave: #5B6B86;
+            --iv-borde: rgba(78,108,159,.35); --iv-fondo: #FFFFFF; --iv-radio: 14px;
+            margin-top: 1.4rem; font-family: 'EB Garamond', 'Cormorant Garamond', serif; font-size: 1.08rem;
+        }
+        #iv-rsvp .iv-hola { font-family: 'Bodoni Moda', serif; color: #3E5582; }
+        #iv-rsvp .iv-h { font-family: 'Bodoni Moda', serif; letter-spacing: .04em; color: #3E5582; }
+        #iv-rsvp .iv-btn { font-family: 'Bodoni Moda', serif; letter-spacing: .14em; text-transform: uppercase; font-size: .82rem; font-weight: 600; box-shadow: 0 8px 18px rgba(78,108,159,.28); }
+        #iv-rsvp .iv-btn.iv-alt { box-shadow: none; }
+        #iv-rsvp .iv-nombres input { margin-top: 8px; }
+        #iv-rsvp .iv-step output { color: #3E5582; }
+        #iv-rsvp .iv-si-no { flex-wrap: wrap; }
+        #iv-rsvp .iv-si-no label { padding: 10px 14px; border: 1px solid var(--iv-borde); border-radius: 999px; background: #fff; }
+
+        /* ===== Efectos extra al hacer scroll ===== */
+        .fx-progreso { position: fixed; z-index: 10040; left: 0; top: 0; height: 3px; width: 100%;
+            background: linear-gradient(90deg, #C9A35A, #F3E3B5, #C9A35A); transform-origin: 0 50%; transform: scaleX(0); pointer-events: none; }
+        .fx-titulo { letter-spacing: .25em; opacity: 0; filter: blur(8px);
+            transition: letter-spacing 1.4s cubic-bezier(.2,.7,.2,1), opacity 1.2s ease, filter 1.2s ease; }
+        .fx-titulo.fx-on { letter-spacing: normal; opacity: 1; filter: none; }
+        .fx-lado { opacity: 0; transition: opacity 1s ease, transform 1.1s cubic-bezier(.2,.7,.2,1); }
+        .fx-lado.fx-izq { transform: translateX(-60px); }
+        .fx-lado.fx-der { transform: translateX(60px); }
+        .fx-lado.fx-on { opacity: 1; transform: none; }
+        .fx-punto { transform: scale(0); transition: transform .7s cubic-bezier(.3,1.6,.5,1) .3s; }
+        .fx-punto.fx-on { transform: scale(1); }
+        .fx-tarjeta { opacity: 0; transform: translateY(50px) rotate(-1.5deg); transition: opacity 1s ease, transform 1.2s cubic-bezier(.2,.7,.2,1); }
+        .fx-tarjeta.fx-on { opacity: 1; transform: none; }
+        .fx-icono { transform: scale(.6) rotate(-8deg); opacity: 0; transition: transform 1s cubic-bezier(.3,1.5,.5,1) .15s, opacity .8s ease .15s; }
+        .fx-icono.fx-on { transform: none; opacity: 1; }
+        @media (prefers-reduced-motion: reduce) {
+            .fx-titulo, .fx-lado, .fx-punto, .fx-tarjeta, .fx-icono { opacity: 1 !important; transform: none !important; filter: none !important; letter-spacing: normal !important; }
+        }
+
+        /* Orden dentro de la sección (la plantilla usa flex con "order") y botones */
+        .rsvp-container #iv-rsvp { order: 4 !important; width: 100%; max-width: 440px; padding: 0 1.4rem; box-sizing: border-box; }
+        html body #iv-rsvp .iv-btn { display: flex !important; justify-content: center; width: 100% !important; margin-top: 12px !important; padding: 0.85rem 1.2rem !important; }
+        html body #iv-rsvp .iv-btn.iv-alt { background: #FFFFFF !important; color: #3E5582 !important; border: 1px solid rgba(78,108,159,.55) !important; box-shadow: none !important; }
+        html body #iv-rsvp .iv-step button { width: 46px !important; height: 46px !important; padding: 0 !important; justify-content: center; border-radius: 50% !important;
+            background: #FFFFFF !important; color: #3E5582 !important; border: 1px solid rgba(78,108,159,.45) !important; box-shadow: 0 4px 10px rgba(48,60,79,.12) !important;
+            font-size: 1.5rem !important; letter-spacing: 0 !important; }
+        html body #iv-rsvp .iv-chip { background: #FFFFFF !important; color: #3E5582 !important; border: 1px solid rgba(78,108,159,.45) !important; box-shadow: none !important;
+            padding: 9px 18px !important; font-size: .95rem !important; letter-spacing: .04em !important; text-transform: none; }
+        html body #iv-rsvp button:hover { transform: none; }
     </style>
 </head>
-<body>
+<body data-iv-evento="boda-mirla-jose" data-iv-fecha="2027-02-20T18:30:00-04:00">
     <!-- Intro: sobre de dos puertas (tocar para abrir; arranca la música) -->
     <div id="introOverlay" class="intro-overlay" role="button" aria-label="Toca para abrir la invitación">
         <div class="puerta puerta-izq"><img src="puerta-izq.jpg?v=2" alt=""><img class="sello-nuevo" src="sello-mj.webp?v=1" alt=""></div>
@@ -720,7 +766,13 @@
                     <img src="iconos/nuevo/sobre.webp" alt="Confirmar asistencia" class="theme-icon-img rsvp-img insp-fijo">
                 </div>
 
-                <button class="btn-wedding" onclick="confirmAttendance()">Confirmar Asistencia</button>
+                <div id="iv-rsvp"
+                     data-gracias="¡Gracias por confirmar! Nos vemos el 20 de febrero"
+                     data-gracias-no="Gracias por avisarnos"
+                     data-extrano="Te vamos a extrañar."
+                     data-placeholder="Déjale un mensaje a Mirla y José (opcional)"
+                     data-titulo-general="¿Nos acompañas?"
+                     data-max="6"></div>
             </div>
         </section>
 
@@ -765,5 +817,7 @@
         </script>
         <script src="JAVAB.js?v=32" defer></script>
         <script src="regalo-modal.js?v=9" defer></script>
+        <script src="https://invitavale.com/Administraci-n/assets/invitavale-rsvp.js" defer></script>
+        <script src="iv-boda.js?v=1" defer></script>
 </body>
 </html>
