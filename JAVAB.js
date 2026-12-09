@@ -457,14 +457,14 @@ function initializeGuestGreeting() {
 
     if (names.length === 0) return;
 
-    // Badge con el total de invitados
-    badge.textContent = names.length;
+    // Acompañantes extra del enlace (?acomp=N) y total de lugares en el sello del boleto
+    const acomp = Math.max(0, parseInt(params.get('acomp'), 10) || 0);
+    badge.textContent = names.length + acomp;
 
-    // Subtítulo de acompañantes: solo tiene sentido cuando hay más de un
-    // nombre individual (no aplica al formato "Familia X")
-    const companions = invitadosParam ? names.length - 1 : 0;
+    // Subtítulo: "y N acompañante(s)" cuando el enlace trae ?acomp=
+    const companions = acomp;
     if (companions > 0) {
-        subtitle.textContent = `(${companions} acompañante${companions > 1 ? 's' : ''})`;
+        subtitle.textContent = `y ${companions} acompañante${companions > 1 ? 's' : ''}`;
         subtitle.style.display = 'block';
     } else {
         subtitle.style.display = 'none';

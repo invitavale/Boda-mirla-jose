@@ -90,12 +90,16 @@
     var sub = document.getElementById('guestSubtitle');
     var greet = document.getElementById('guestGreeting');
     badge.textContent = g.pases;
-    sub.textContent = 'Hemos reservado ' + g.pases + (g.pases === 1 ? ' lugar para ti' : ' lugares para ustedes');
-    sub.style.display = 'block';
+    sub.style.display = 'none';
     greet.innerHTML = '';
     var s = document.createElement('span'); s.className = 'guest-name color-1'; s.textContent = g.nombre; greet.appendChild(s);
     section.style.display = 'block';
   });
+
+  // "lugar" o "lugares" según el número del sello del boleto
+  var badgeEl = document.getElementById('guestBadge'), lugaresEl = document.getElementById('guestLugares');
+  function plural() { if (badgeEl && lugaresEl) lugaresEl.textContent = (badgeEl.textContent.trim() === '1') ? 'lugar' : 'lugares'; }
+  if (badgeEl) { new MutationObserver(plural).observe(badgeEl, { childList: true, characterData: true, subtree: true }); plural(); }
 
   /* ---------- 3. Efectos al hacer scroll ---------- */
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
