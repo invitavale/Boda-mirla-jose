@@ -19,7 +19,16 @@
     <meta property="og:locale" content="es_DO">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://invitavale.com/Boda-mirla-jose/og-portada.jpg?v=7">
-    <link rel="preload" as="image" href="portada-color.jpg?v=2">
+    <!-- El sobre azul se pinta antes que todo lo demás -->
+    <style>
+        .intro-overlay { position: fixed; inset: 0; z-index: 10050; background: #55709D; }
+        .intro-overlay .puerta { background: #55709D; }
+        .intro-overlay.is-opening, .intro-overlay.is-hidden { background: transparent; }
+    </style>
+    <link rel="preload" as="image" href="puerta-izq.jpg?v=2" fetchpriority="high">
+    <link rel="preload" as="image" href="puerta-der.jpg?v=2" fetchpriority="high">
+    <link rel="preload" as="image" href="sello-mj.webp?v=1" fetchpriority="high">
+    <link rel="preload" as="image" href="portada-color.jpg?v=2" fetchpriority="low">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://www.google.com">
@@ -214,7 +223,7 @@
         /* ===== Intro: sobre de dos puertas ===== */
         .intro-overlay {
             position: fixed; inset: 0; z-index: 10050;
-            background: transparent; cursor: pointer; overflow: hidden;
+            background: #55709D; cursor: pointer; overflow: hidden;
             -webkit-tap-highlight-color: transparent;
             perspective: 1600px;
         }
@@ -229,7 +238,7 @@
         .puerta-izq img { object-position: right center; }
         .puerta-der img { object-position: left center; }
         /* abriendo: cada mitad se va hacia su lado y gira un poco, como puertas */
-        .intro-overlay.is-opening { cursor: default; pointer-events: none; }
+        .intro-overlay.is-opening { cursor: default; pointer-events: none; background: transparent; }
         .intro-overlay.is-opening .puerta-izq { transform: translateX(-104%) rotateY(28deg); box-shadow: 20px 0 50px rgba(15, 25, 45, .45); }
         .intro-overlay.is-opening .puerta-der { transform: translateX(104%) rotateY(-28deg); box-shadow: -20px 0 50px rgba(15, 25, 45, .45); }
         .intro-overlay.is-hidden { display: none; }
@@ -587,8 +596,8 @@
 <body data-iv-evento="mirla-jose" data-iv-fecha="2027-02-20T18:30:00-04:00">
     <!-- Intro: sobre de dos puertas (tocar para abrir; arranca la música) -->
     <div id="introOverlay" class="intro-overlay" role="button" aria-label="Toca para abrir la invitación">
-        <div class="puerta puerta-izq"><img src="puerta-izq.jpg?v=2" alt=""><img class="sello-nuevo" src="sello-mj.webp?v=1" alt=""></div>
-        <div class="puerta puerta-der"><img src="puerta-der.jpg?v=2" alt=""><img class="sello-nuevo" src="sello-mj.webp?v=1" alt=""></div>
+        <div class="puerta puerta-izq"><img src="puerta-izq.jpg?v=2" alt="" fetchpriority="high"><img class="sello-nuevo" src="sello-mj.webp?v=1" alt=""></div>
+        <div class="puerta puerta-der"><img src="puerta-der.jpg?v=2" alt="" fetchpriority="high"><img class="sello-nuevo" src="sello-mj.webp?v=1" alt=""></div>
         <div class="intro-hint">
             <span class="intro-tap"></span>
             <span>Toca para abrir</span>
