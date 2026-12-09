@@ -75,9 +75,22 @@
     }
   }
 
+  // En la confirmación no se muestra el nombre del invitado (ya sale en el boleto de arriba)
+  function ocultarSaludo() {
+    if (!caja) return;
+    var hola = caja.querySelector('.iv-hola');
+    if (!hola || hola.style.display === 'none' || hola.textContent.indexOf('Hola, ') !== 0) return;
+    hola.style.display = 'none';
+    var sub = hola.nextElementSibling;
+    if (sub && sub.classList.contains('iv-sub')) {
+      var resto = sub.textContent.replace(/^Hemos reservado[^.]*\.\s*/, '').trim();
+      if (resto) sub.textContent = resto; else sub.style.display = 'none';
+    }
+  }
+
   if (caja) {
     // Cada vez que el script compartido redibuja o cambia la cantidad
-    new MutationObserver(function () { boletoEnConfirmacion(); actualizarNombres(); })
+    new MutationObserver(function () { ocultarSaludo(); actualizarNombres(); })
       .observe(caja, { childList: true, subtree: true, characterData: true });
     caja.addEventListener('change', function (e) { if (e.target.name === 'iv-asiste') actualizarNombres(); });
 
