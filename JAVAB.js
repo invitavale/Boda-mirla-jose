@@ -16,6 +16,8 @@ function revealHeroTitle() {
 function setupIntroEnvelope() {
     const overlay = document.getElementById('introOverlay');
     if (!overlay) { enterInvitation(); return; }
+    placeNewSeal();
+    window.addEventListener('resize', placeNewSeal);
     let opened = false;
     document.documentElement.style.overflow = 'hidden';
     window.scrollTo(0, 0);
@@ -500,3 +502,24 @@ function initializeGuestGreeting() {
     clearCaches();
   }
 })();
+
+
+// Sello M&J nuevo: se coloca exactamente encima del sello que trae la imagen
+// de las puertas (centro en y=815 de 1671 px, radio ~160 px), sea cual sea el
+// tamaño de la pantalla (las puertas usan object-fit: cover).
+function placeNewSeal() {
+    document.querySelectorAll('.puerta').forEach(function(door) {
+        const base = door.querySelector('img:not(.sello-nuevo)');
+        const seal = door.querySelector('.sello-nuevo');
+        if (!base || !seal) return;
+        const iw = base.naturalWidth || 470, ih = base.naturalHeight || 1671;
+        const dw = door.clientWidth, dh = door.clientHeight;
+        const scale = Math.max(dw / iw, dh / ih);
+        const y = dh / 2 + (815 - ih / 2) * scale;
+        seal.style.top = y + 'px';
+        seal.style.width = Math.round(2 * 185 * scale) + 'px';
+    });
+}
+document.querySelectorAll('.puerta img:not(.sello-nuevo)').forEach(function(img) {
+    if (!img.complete) img.addEventListener('load', placeNewSeal);
+});

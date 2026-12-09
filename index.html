@@ -19,7 +19,7 @@
     <meta property="og:locale" content="es_DO">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://invitavale.com/Boda-mirla-jose/og-portada.jpg?v=7">
-    <link rel="preload" as="image" href="portada-color.jpg?v=1">
+    <link rel="preload" as="image" href="portada-color.jpg?v=2">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://www.google.com">
@@ -157,7 +157,7 @@
         /* Ajuste temporal: mantener altura visible sin tocar el attachment */
         @media (min-width: 1025px) {
             .hero-section {
-                background-image: url('portada-color.jpg?v=1') !important;
+                background-image: url('portada-color.jpg?v=2') !important;
             }
         }
 
@@ -442,7 +442,7 @@
         .fx-banda { clip-path: inset(10% 7% 10% 7% round 18px); transition: clip-path 1.4s cubic-bezier(.2,.7,.2,1); }
         .fx-banda.fx-in { clip-path: inset(0 0 0 0 round 0); }
         .foto-banda.fx-banda { overflow: hidden; }
-        .foto-banda.fx-banda img { transform: translate3d(0, var(--fx-y, 0px), 0) scale(1.14); transition: transform 0.1s linear; will-change: transform; }
+        .foto-banda.fx-banda img { transform: translate3d(0, var(--fx-y, 0px), 0) scale(1.06); transition: transform 0.1s linear; will-change: transform; }
         .carrusel-section.fx-banda .carousel-container { opacity: 0; transform: translateY(40px) scale(.96); transition: opacity 1.2s ease .2s, transform 1.4s cubic-bezier(.2,.7,.2,1) .2s; }
         .carrusel-section.fx-in .carousel-container { opacity: 1; transform: none; }
         @media (prefers-reduced-motion: reduce) {
@@ -450,13 +450,34 @@
             .foto-banda.fx-banda img { transform: none; }
             .carrusel-section.fx-banda .carousel-container { opacity: 1; transform: none; }
         }
+
+        /* ===== Sello M&J nuevo sobre las puertas ===== */
+        .puerta .sello-nuevo {
+            position: absolute; z-index: 2; width: 160px; height: auto; max-width: none;
+            object-fit: contain; pointer-events: none;
+            filter: drop-shadow(0 6px 10px rgba(15, 25, 45, .45));
+        }
+        .puerta-izq .sello-nuevo { right: 0; transform: translate(50%, -50%); }
+        .puerta-der .sello-nuevo { left: 0;  transform: translate(-50%, -50%); }
+
+        /* ===== Textos más legibles ===== */
+        .party-section .section-title, .rsvp-section .section-title { color: #3E5582 !important; }
+        .party-section .section-subtitle, .rsvp-section .section-subtitle { color: #4A5E80 !important; }
+        .hero-top.hero-verso::before { top: -60px; height: 300px; background: linear-gradient(0deg, rgba(24,31,42,0) 0%, rgba(24,31,42,.55) 55%, rgba(24,31,42,.65) 100%); }
+        .hero-verso .hn-kicker { color: #F3E3B5 !important; font-size: clamp(0.8rem, 2.8vw, 0.95rem) !important; font-weight: 600; letter-spacing: 0.24em !important; }
+        .hero-verso .hv-texto { display: block; line-height: 1.4 !important; text-shadow: 0 2px 10px rgba(10,15,25,.85), 0 0 2px rgba(10,15,25,.6); }
+        .hero-verso .hv-cita { display: block; margin-top: 0.7rem !important; color: #F3E3B5 !important; font-size: clamp(0.8rem, 2.6vw, 0.95rem) !important; font-weight: 600; }
+        .hero-names .hn-kicker { color: #FFFFFF !important; font-size: clamp(0.9rem, 3vw, 1.1rem) !important; font-weight: 600; letter-spacing: 0.32em !important; }
+        .hero-names .hn-phrase { color: #FFFFFF !important; }
+        .hero-names .hn-honor { font-size: clamp(0.85rem, 3vw, 1rem) !important; }
+        .hero-names, .hero-verso { text-shadow: 0 2px 10px rgba(10,15,25,.85), 0 0 3px rgba(10,15,25,.6) !important; }
     </style>
 </head>
 <body>
     <!-- Intro: sobre de dos puertas (tocar para abrir; arranca la música) -->
     <div id="introOverlay" class="intro-overlay" role="button" aria-label="Toca para abrir la invitación">
-        <div class="puerta puerta-izq"><img src="puerta-izq.jpg?v=2" alt=""></div>
-        <div class="puerta puerta-der"><img src="puerta-der.jpg?v=2" alt=""></div>
+        <div class="puerta puerta-izq"><img src="puerta-izq.jpg?v=2" alt=""><img class="sello-nuevo" src="sello-mj.webp?v=1" alt=""></div>
+        <div class="puerta puerta-der"><img src="puerta-der.jpg?v=2" alt=""><img class="sello-nuevo" src="sello-mj.webp?v=1" alt=""></div>
         <div class="intro-hint">
             <span class="intro-tap"></span>
             <span>Toca para abrir</span>
@@ -479,7 +500,7 @@
 
         <!-- Hero Section -->
         <div class="hero-section">
-            <img class="hero-bg" src="portada-color.jpg?v=1" alt="Portada boda Mirla y Jose">
+            <img class="hero-bg" src="portada-color.jpg?v=2" alt="Portada boda Mirla y Jose">
             <div class="hero-overlay"></div>
             <div class="hero-top hero-verso" aria-label="Cantares 8:7">
                 <p class="hn-kicker">Con la bendición de Dios</p>
@@ -546,7 +567,7 @@
         </div>
 
 
-        <figure class="foto-banda fx-banda"><img src="foto-2.jpg?v=1" alt="Mirla y Jose con el ramo" decoding="async"></figure>
+        <figure class="foto-banda fx-banda"><img src="foto-2.jpg?v=2" alt="Mirla y Jose con el ramo" decoding="async"></figure>
 
         <!-- Ceremonia y Recepción (fondo marfil, cada una en su tarjeta) -->
         <section class="events-section">
@@ -619,20 +640,20 @@
 
 
         <!-- Carrusel de fotos -->
-        <section class="carrusel-section fx-banda" aria-label="Galería de fotos">
+        <div class="carrusel-section fx-banda" role="region" aria-label="Galería de fotos">
             <div class="carousel-container">
                 <div class="carousel-track-container">
                     <div class="carousel-track" id="carouselTrack">
-                        <div class="carousel-item"><img class="framed-photo" src="carrusel-1.jpg?v=1" alt="Mirla y Jose bajo el pórtico rojo" decoding="async"></div>
-                        <div class="carousel-item"><img class="framed-photo" src="carrusel-2.jpg?v=1" alt="Jose besa la frente de Mirla" decoding="async"></div>
-                        <div class="carousel-item"><img class="framed-photo" src="carrusel-3.jpg?v=1" alt="Jose carga a Mirla en el sendero" decoding="async"></div>
-                        <div class="carousel-item"><img class="framed-photo" src="carrusel-4.jpg?v=1" alt="Mirla y Jose besándose con el ramo" decoding="async"></div>
+                        <div class="carousel-item"><img class="framed-photo" src="carrusel-1.jpg?v=2" alt="Mirla y Jose bajo el pórtico rojo" decoding="async"></div>
+                        <div class="carousel-item"><img class="framed-photo" src="carrusel-2.jpg?v=2" alt="Jose besa la frente de Mirla" decoding="async"></div>
+                        <div class="carousel-item"><img class="framed-photo" src="carrusel-3.jpg?v=2" alt="Jose carga a Mirla en el sendero" decoding="async"></div>
+                        <div class="carousel-item"><img class="framed-photo" src="carrusel-4.jpg?v=2" alt="Mirla y Jose besándose con el ramo" decoding="async"></div>
                     </div>
                 </div>
                 <button class="carousel-btn carousel-prev" id="prevBtn" aria-label="Foto anterior">&#8249;</button>
                 <button class="carousel-btn carousel-next" id="nextBtn" aria-label="Foto siguiente">&#8250;</button>
             </div>
-        </section>
+        </div>
 
         <!-- Party Information -->
         <section class="party-section">
@@ -687,7 +708,7 @@
         </section>
 
 
-        <figure class="foto-banda fx-banda"><img src="foto-anillos.jpg?v=1" alt="Mirla y Jose vistos a través de los anillos" decoding="async"></figure>
+        <figure class="foto-banda fx-banda"><img src="foto-anillos.jpg?v=2" alt="Mirla y Jose vistos a través de los anillos" decoding="async"></figure>
 
         <!-- RSVP -->
         <section class="rsvp-section">
@@ -742,7 +763,7 @@
             } catch(e) {}
         })();
         </script>
-        <script src="JAVAB.js?v=30" defer></script>
+        <script src="JAVAB.js?v=32" defer></script>
         <script src="regalo-modal.js?v=9" defer></script>
 </body>
 </html>
