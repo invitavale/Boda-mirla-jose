@@ -443,7 +443,7 @@
         .fx-banda.fx-in { clip-path: inset(0 0 0 0 round 0); }
         .foto-banda.fx-banda { overflow: hidden; }
         .foto-banda.fx-banda img { transform: translate3d(0, var(--fx-y, 0px), 0) scale(1.06); transition: transform 0.1s linear; will-change: transform; }
-        .carrusel-section.fx-banda .carousel-container { opacity: 0; transform: translateY(40px) scale(.96); transition: opacity 1.2s ease .2s, transform 1.4s cubic-bezier(.2,.7,.2,1) .2s; }
+        .carrusel-section.fx-banda .carousel-container { opacity: 0; transform: translateY(40px); transition: opacity 1.2s ease .2s, transform 1.4s cubic-bezier(.2,.7,.2,1) .2s; }
         .carrusel-section.fx-in .carousel-container { opacity: 1; transform: none; }
         @media (prefers-reduced-motion: reduce) {
             .fx-banda, .fx-banda.fx-in { clip-path: none; transition: none; }
@@ -517,6 +517,39 @@
         html body #iv-rsvp .iv-chip { background: #FFFFFF !important; color: #3E5582 !important; border: 1px solid rgba(78,108,159,.45) !important; box-shadow: none !important;
             padding: 9px 18px !important; font-size: .95rem !important; letter-spacing: .04em !important; text-transform: none; }
         html body #iv-rsvp button:hover { transform: none; }
+
+        /* ===== Carrusel: fotos completas, sin recortar (ni rostros) ===== */
+        .carrusel-section .carousel-container { max-width: 1100px !important; margin: 0 auto; }
+        .carrusel-section .carousel-track-container { padding: 22px 0 !important; }
+        .carrusel-section .carousel-item { height: auto !important; align-items: center !important; }
+        html body .carrusel-section .carousel-item .framed-photo,
+        html body .carrusel-section .carousel-item img.framed-photo {
+            width: 100% !important; height: auto !important; max-height: none !important;
+            object-fit: contain !important; aspect-ratio: auto !important;
+        }
+        @media (min-width: 769px) { .carrusel-section .carousel-item { height: auto !important; padding: 0 12px !important; } }
+        html body .carrusel-section .carousel-track { width: 100% !important; gap: 0 !important; padding: 0 !important; }
+        html body .carrusel-section .carousel-item { flex: 0 0 33.3333% !important; max-width: 33.3333%; }
+        @media (max-width: 768px) {
+            html body .carrusel-section .carousel-item { flex: 0 0 100% !important; max-width: 100%; padding: 0 14px !important; }
+        }
+
+        /* ===== Última sección: la información arriba, sobre el cielo, y la foto debajo ===== */
+        html body .footer.pie-cielo {
+            background: #70C6F1 !important; padding: 3.2rem 0 0 !important; border-top: 0 !important; overflow: hidden;
+        }
+        html body .footer.pie-cielo::before, html body .footer.pie-cielo::after { display: none !important; }
+        .pie-cielo .footer-verso { color: #1E3357 !important; text-shadow: 0 1px 0 rgba(255,255,255,.35); font-weight: 500; }
+        html body .pie-cielo .footer-content p { color: #1E3357 !important; }
+        html body .pie-cielo .footer-content h3 { color: #13284A !important; text-shadow: 0 1px 0 rgba(255,255,255,.4); }
+        html body .pie-cielo .footer-date { color: #24406E !important; }
+        .pie-cielo .footer-content { position: relative; z-index: 2; }
+        .pie-foto { display: block; width: 100%; height: auto; margin-top: 1.6rem;
+            -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 12%); mask-image: linear-gradient(180deg, transparent 0%, #000 12%); }
+        @media (min-width: 769px) {
+            .pie-foto { width: min(560px, 90%); margin: 2.2rem auto 3.2rem; border-radius: 18px;
+                -webkit-mask-image: none; mask-image: none; box-shadow: 0 24px 50px rgba(19,40,74,.35); }
+        }
     </style>
 </head>
 <body data-iv-evento="boda-mirla-jose" data-iv-fecha="2027-02-20T18:30:00-04:00">
@@ -777,14 +810,14 @@
         </section>
 
         <!-- Footer -->
-        <footer class="footer">
-            <img class="cala cala-pie" src="iconos/flores/cala.webp" alt="" aria-hidden="true">
+        <footer class="footer pie-cielo">
             <p class="footer-verso">Después de elegirnos cada día, hemos decidido celebrar nuestro amor ante Dios, poniendo en sus manos nuestra historia y nuestro futuro.</p>
             <div class="footer-content">
                 <p>Con amor,</p>
                 <h3>Mirla Cruz &amp; Jose Guevaras</h3>
                 <p class="footer-date">20 de Febrero, 2027</p>
             </div>
+            <img class="pie-foto" src="foto-final.jpg?v=1" alt="Mirla y José junto al lago" loading="lazy" decoding="async">
         </footer>
         </div>
 
