@@ -50,9 +50,34 @@
     box.innerHTML = h;
   }
 
+  // En la confirmación: el saludo "Hola, Nombre · Hemos reservado X lugares" se muestra como boleto de pase
+  function boletoEnConfirmacion() {
+    if (!caja || caja.querySelector('.tk-rsvp')) return;
+    var hola = caja.querySelector('.iv-hola');
+    var g = invitado();
+    if (!hola || !g || hola.textContent.indexOf('Hola, ') !== 0) return;
+    var nombre = hola.textContent.slice(6).trim();
+    var pases = g.pases || 1;
+    var t = document.createElement('div');
+    t.className = 'guest-section tk tk-rsvp';
+    t.innerHTML = '<span class="tk-muesca tk-izq" aria-hidden="true"></span><span class="tk-muesca tk-der" aria-hidden="true"></span>' +
+      '<p class="guest-title">Pase de invitado</p><span class="tk-linea" aria-hidden="true"></span>' +
+      '<div class="guest-greeting"><span class="guest-name">' + esc(nombre) + '</span></div>' +
+      '<div class="tk-corte" aria-hidden="true"></div>' +
+      '<div class="tk-sello"><div class="guest-badge">' + pases + '</div><span class="tk-lugares">' + (pases === 1 ? 'lugar' : 'lugares') + '</span></div>' +
+      '<p class="tk-fecha">20 · 02 · 2027</p>';
+    hola.parentNode.insertBefore(t, hola);
+    hola.style.display = 'none';
+    var sub = hola.nextElementSibling;
+    if (sub && sub.classList.contains('iv-sub')) {
+      var resto = sub.textContent.replace(/^Hemos reservado[^.]*\.\s*/, '').trim();
+      if (resto) sub.textContent = resto; else sub.style.display = 'none';
+    }
+  }
+
   if (caja) {
     // Cada vez que el script compartido redibuja o cambia la cantidad
-    new MutationObserver(function () { actualizarNombres(); })
+    new MutationObserver(function () { boletoEnConfirmacion(); actualizarNombres(); })
       .observe(caja, { childList: true, subtree: true, characterData: true });
     caja.addEventListener('change', function (e) { if (e.target.name === 'iv-asiste') actualizarNombres(); });
 
